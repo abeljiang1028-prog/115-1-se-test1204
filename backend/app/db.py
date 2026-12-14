@@ -8,7 +8,10 @@ from psycopg.rows import dict_row
 ROOT_DIR = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT_DIR / ".env")
 
-DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+DATABASE_URL = (
+    os.getenv("DATABASE_URL", "").strip()
+    or os.getenv("POSTGRES_URL", "").strip()
+)
 USE_POSTGRES = bool(DATABASE_URL)
 
 # Fallback in-memory data ONLY when DATABASE_URL is not configured yet

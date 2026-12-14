@@ -22,3 +22,11 @@ uvicorn app.main:app --reload --port 8000
 - `guest` / `guest123`（customer）
 
 登入表單已修正，會送出後端要求的 username 欄位。若需使用 database/init_db.py 建立本機 PostgreSQL 資料庫，先在執行環境設定 DATABASE_ADMIN_URL。應用程式的連線設定請參考 .env.example，未設定 DATABASE_URL 時會使用記憶體模式。
+
+## Vercel 與 Neon
+
+從 GitHub 匯入時，讓 Vercel 專案使用儲存庫根目錄，並使用 FastAPI 框架。專案入口由 pyproject.toml 指定。
+
+在 Vercel 將 Neon 資料庫連接至本專案。後端優先使用伺服器環境變數 DATABASE_URL，未設定時讀取 POSTGRES_URL。請為所需的部署環境啟用該變數，再重新部署。第一次啟動時，應用程式會在指定資料庫建立資料表和課堂範例資料。
+
+部署完成後，先檢查 /api/health 的 database_mode 是否為 postgresql，再檢查 /api/products 是否能從資料庫載入產品。
